@@ -114,6 +114,10 @@ The `link` attribute is used by the `<<storyletlink>>` macro as link text for a 
 
 Use these attributes to specify conditions for the storylet to be avaialble. See [storylet conditions](#storylet-conditions) below.
 
+#### `frequency` attribute
+
+You may wish to have some storylets appear more often than others when they are available. You can express this with the `frequency` attribute, which should be a positive integer greater than zero. Given a set of valid storylets (obtained with [getStorylets()](#getting-a-set-of-storylets)), the `MQBN.frequencyPick` function will return one based on relative frequency.
+
 > [!NOTE]
 > You can specify other attributes on the storylet if you wish. Attributes other than the ones specified here are ignored.
 
@@ -263,6 +267,23 @@ If you don't need to know the number of available storylets, you can skip it by 
 
 > [!IMPORTANT]
 > `getStorylets()` uses SugarCube's random() function to order and select storylets. This means that you can use the `State.prng.init()` function to make the order of storylet selection resistant to page refreshing and save reloading.
+
+### Picking a storylet based on frequency
+
+The list of storylets returned by `MQBN.getStorylets()` will be ordered by `weight` (and optionally affected by `priority`), but otherwise any returned storylet has an equal chance of appearing in the selection. 
+
+Sometimes you want some storylets to appear more often than others, for example in a random event system you might prefer to have common and uncommon events. You can express this by adding a `frequency` attribute to a storylet (a storylet without a `frequency` is treated as having a frequency of 1), and then using `MQBN.frequencyPick()` to select one.
+
+e.g.
+```html
+<<set _stories = MQBN.getStorylets()>>
+<<set _picked  = MQBN.frequencyPick(_stories)>>
+```
+
+`MQBN.frequencyPick()` always returns a single storylet based on the relative frequencies. For example if `getStorylets()` returns two storylets with frequencies of 2 and 1 respectively, then `frequencyPick()` will return the first twice as often as the second.
+
+> [!IMPORTANT]
+> `frequencyPick()` uses SugarCube's random() function to select a storylet. This means that you can use the `State.prng.init()` function to make the picked value resistant to page refreshing and save reloading.
 
 ### Linking to a storylet
 

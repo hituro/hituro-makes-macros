@@ -1,6 +1,6 @@
 window.MQBN = class MQBN {
   
-  version = "1.5.8";
+  version = "1.6";
 
   static getStorylets(limit,store="storylets",needAvailable=true) {
     const available = [];
@@ -53,6 +53,22 @@ window.MQBN = class MQBN {
     } else {
       return 0;
     }
+  }
+  
+  static frequencyPick(storylets) {
+    if (!storylets.length) { return false; }
+    const table = {};
+    let   limit = 0;
+    for (let s of storylets) {
+      limit += s.frequency ?? 1;
+      table[limit] = s;
+    }
+    let   index = random(1,limit);
+    let e;
+    for (e in table) {
+      if (e > index) { break }
+    }
+    return table[e];
   }
   
   static meetsRequirements(s,store="storylets") {
